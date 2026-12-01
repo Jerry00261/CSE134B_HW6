@@ -1,8 +1,11 @@
 module.exports = function(eleventyConfig) {
-    eleventyConfig.addPassthroughCopy('src/portfolio.css');
-    eleventyConfig.addPassthroughCopy('src/theme.js');
-    eleventyConfig.addPassthroughCopy('src/about-me-facts.js');
-    eleventyConfig.addPassthroughCopy('src/sources');
+    // Assets are shared with the hand-written site at the repo root so the two never drift apart
+    eleventyConfig.addPassthroughCopy({ '../css/portfolio.css': 'portfolio.css' });
+    eleventyConfig.addPassthroughCopy({ '../js/*.js': '.' });
+    eleventyConfig.addPassthroughCopy({ '../sources': 'sources' });
+
+    eleventyConfig.addWatchTarget('../css/');
+    eleventyConfig.addWatchTarget('../js/');
 
     return {
         dir: {

@@ -4,7 +4,7 @@ class AboutMeFacts extends HTMLElement {
             return ['compact'];
         }
 
-    attributeChangedCallback(name, oldValue, newValue) {
+    attributeChangedCallback() {
         const heading = this.querySelector('h2');
         const triviaHeading = this.querySelector('.trivia-heading');
         if(!heading || !triviaHeading) {

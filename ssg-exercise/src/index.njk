@@ -7,6 +7,7 @@
 
     <link rel="stylesheet" href="portfolio.css"> 
     <script src="theme.js"></script>
+    <script src="form.js" defer></script>
     <script src="about-me-facts.js" defer></script>
     
 </head>
@@ -38,12 +39,6 @@
                 </li>
                 <li>
                     <a href="current-resume.html">Resume</a>
-                </li>
-                <li>
-                    <a href="form-no-js.html">Form</a>
-                </li>
-                <li>
-                    <a href="form-with-js.html">JS Form</a>
                 </li>
                 <li id="theme-control" hidden>
                     <button type="button" id="theme-toggle">Switch to light theme</button>
@@ -87,16 +82,16 @@
         <section>
             <about-me-facts></about-me-facts>
             <button type="button" id="viewChange" aria-pressed="false" hidden>
-            Toggle compact view
+                Toggle compact view
             </button>
 
             <noscript>
                 <p>Enable JavaScript to view personal facts and load random trivia.</p>
             </noscript>
+
         </section>
     </main>
 
     {% include "footer.njk" %}
-    
 </body>
 </html>

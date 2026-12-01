@@ -6,6 +6,7 @@
     <title>Projects - Jerry Barillas Portfolio</title>
     <link rel="stylesheet" href="../css/portfolio.css">
     <script src="../js/theme.js"></script>
+    <script src="../js/form.js" defer></script>
 </head>
 
 <body>
@@ -35,12 +36,6 @@
                 </li>
                 <li>
                     <a href="current-resume.html">Resume</a>
-                </li>
-                <li>
-                    <a href="form-no-js.html">Form</a>
-                </li>
-                <li>
-                    <a href="form-with-js.html">JS Form</a>
                 </li>
                 <li id="theme-control" hidden>
                     <button type="button" id="theme-toggle">Switch to light theme</button>
@@ -90,38 +85,59 @@
                 <b>Email:</b> <a href="mailto:jerrybr11905@gmail.com">jerrybr11905@gmail.com</a>
             </p>
             <p>
-                <b>Phone:</b> <a href="tel:+16264189457">(626) 418-9457</a>
-            </p>
-            <p>
                 <b>Github:</b> <a href="https://github.com/Jerry00261">Jerry00261</a>
             </p>
         </address>
-        
 
-        <form action="#" method="post">
+        <form action="https://httpbin.org/post" method="post" id="contact-form">
 
             <fieldset>
                 <legend>Contact me</legend>
+
+                <ul>
+                    <li>All fields required</li>
+                    <li>Email must have a valid address</li>
+                    <li>Invalid fields have a red border, valid have green</li>
+                </ul>
+
                 <p>
-                    <label for="firstName">First Name:</label>
-                    <input type="text" name="firstName" id="firstName">
+                    <label for="firstName">First Name (1 character min.)</label>
+                    <input type="text" id="firstName" name="firstName" autocomplete="given-name" minlength="1" maxlength="100" aria-describedby="firstName-error" required>
                 </p>
 
                 <p>
-                    <label for="lastName">Last Name:</label>
-                    <input type="text" name="lastName" id="lastName">
-                </p>
-                <p>
-                    <label for="email">Email:</label> 
-                    <input type="email" name="email" id="email">
+                    <label for="lastName">Last Name (1 character min.)</label>
+                    <input type="text" id="lastName" name="lastName" autocomplete="family-name" minlength="1" maxlength="100" aria-describedby="lastName-error" required>
                 </p>
 
                 <p>
-                    <label for="message">Purpose for contact:</label>
-                    <textarea id="message" name="message"></textarea>
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error" required>
                 </p>
+
+                <p>
+                    <label for="message">Purpose for contact (10 characters min.)</label>
+                    <textarea id="message" name="message" minlength="10" maxlength="1000" aria-describedby="message-error message-info" required></textarea>
+                </p>
+
+                <section aria-live="polite" id="error-area">
+                    <h3 id="error-title" hidden>Errors</h3>
+                    <ul>
+                        <li id="firstName-error" hidden></li>
+                        <li id="lastName-error" hidden></li>
+                        <li id="email-error" hidden></li>
+                        <li id="message-error" hidden></li>
+                    </ul>
+                </section>
+
+                <output id="message-info" for="message" hidden></output>
+                <input type="hidden" name="form-errors" id="form-errors">
+
+                <input type="hidden" value="true" name="possible_bot">
+
                 <button type="submit">Send</button>
             </fieldset>
+
         </form>
     </footer>
 </body>

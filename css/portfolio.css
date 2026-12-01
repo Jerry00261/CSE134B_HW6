@@ -314,26 +314,26 @@ input:focus, textarea:focus {
     outline: none;
 }
 
-body > form button {
+footer form button {
     margin-left: 0.7em;
     margin-top: 0;
 }
 
-#comments-info {
+#message-info {
     display: block;
     margin: 0.5em 0 1em 0.7em;
 }
 
-#comments-info[hidden] {
+#message-info[hidden] {
     display: none;
 }
 
-#comments-info.near-limit {
+#message-info.near-limit {
     color: var(--h-color);
     font-weight: bold;
 }
 
-#comments-info.at-limit {
+#message-info.at-limit {
     color: var(--error);
     font-weight: bold;
 }

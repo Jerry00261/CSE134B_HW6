@@ -205,13 +205,23 @@ dialog {
     border: 2px solid var(--main);
     border-radius: var(--border-radius);
     box-sizing: border-box;
-    width: 900px;
-    height: 650px;
+    width: 90%;
+    max-width: var(--width);
+    max-height: 90vh;
+    padding: var(--space);
     font-size: 1.25rem;
     overflow: auto;
 }
 
-dialog > header > button {
+dialog::backdrop {
+    background-color: rgb(0 0 0 / 0.75);
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+dialog > header > form > button {
     display: block;
     margin: var(--margin-none);
 }
@@ -304,26 +314,26 @@ input:focus, textarea:focus {
     outline: none;
 }
 
-body > form button {
+footer form button {
     margin-left: 0.7em;
     margin-top: 0;
 }
 
-#comments-info {
+#message-info {
     display: block;
     margin: 0.5em 0 1em 0.7em;
 }
 
-#comments-info[hidden] {
+#message-info[hidden] {
     display: none;
 }
 
-#comments-info.near-limit {
+#message-info.near-limit {
     color: var(--h-color);
     font-weight: bold;
 }
 
-#comments-info.at-limit {
+#message-info.at-limit {
     color: var(--error);
     font-weight: bold;
 }
@@ -411,5 +421,18 @@ about-me-facts .fadeIn {
 
     address {
         flex-direction: column;
+    }
+
+    dialog {
+        padding: 1em;
+        font-size: 1rem;
+    }
+
+    dialog h2 {
+        font-size: 1.5rem;
+    }
+
+    dialog h3 {
+        font-size: 1.25rem;
     }
 }
