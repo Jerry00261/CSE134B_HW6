@@ -1,0 +1,62 @@
+---
+permalink: current-resume.html
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Official Resume - Jerry Barillas</title>
+
+    <link rel="stylesheet" href="css/portfolio.css">
+    <script src="js/theme.js"></script>
+    <script src="js/form.js" defer></script>
+</head>
+<body>
+
+     <header>
+        <nav>
+            <ul>
+                <li>
+                    <a href="index.html">
+                        <svg viewBox="0 0 32 32" width="32" height="32" fill="#1A1A1A" role="img"
+                                aria-labelledby="homeTitle">
+                                <title id="homeTitle">Home</title>
+                                <polygon points="16, 3 2, 15 30, 15" stroke="#1A1A1A" stroke-width="1"/>
+                                <rect x="5" y="14" width="22" height="15"/>
+                                <rect x="12" y="19" width="8" height="10" fill="white" stroke="#1A1A1A" opacity="0.9"/>
+                                <rect x="8" y="17" width="3" height="3" fill="white"/>
+                        </svg>
+                    </a>
+                </li>
+                <li>
+                    <a href="experience.html">Experience</a>
+                </li>
+                <li>
+                    <a href="projects.html">Projects</a>
+                </li>
+                <li>
+                    <a href="hackathons.html">Hackathons</a>
+                </li>
+                <li>
+                    <a href="current-resume.html" aria-current="page">Resume</a>
+                </li>
+                <li id="theme-control" hidden>
+                    <button type="button" id="theme-toggle">Switch to light theme</button>
+                </li>
+            </ul>
+        </nav>        
+    </header>
+
+    <main>
+        <h1>My current resume as of 10/12/2026</h1>
+
+        <iframe src="sources/official_resume.pdf" title="Jerry Barillas Official Resume" 
+                width="600" height="800">
+        </iframe>
+    </main>
+
+    {% include "footer.njk" %}
+    
+</body>
+</html>

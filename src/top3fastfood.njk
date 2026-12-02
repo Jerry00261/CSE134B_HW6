@@ -1,0 +1,96 @@
+---
+permalink: top3fastfood.html
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top 3 Fast Food - Jerry Barillas Portfolio</title>
+    <link rel="stylesheet" href="css/portfolio.css">
+    <script src="js/theme.js"></script>
+    <script src="js/form.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <ul>
+                <li>
+                    <a href="index.html">
+                        <svg viewBox="0 0 32 32" width="32" height="32" fill="#1A1A1A" role="img"
+                                aria-labelledby="homeTitle">
+                                <title id="homeTitle">Home</title>
+                                <polygon points="16, 3 2, 15 30, 15" stroke="#1A1A1A" stroke-width="1"/>
+                                <rect x="5" y="14" width="22" height="15"/>
+                                <rect x="12" y="19" width="8" height="10" fill="white" stroke="#1A1A1A" opacity="0.9"/>
+                                <rect x="8" y="17" width="3" height="3" fill="white"/>
+                        </svg>
+                    </a>
+                </li>
+                <li>
+                    <a href="experience.html">Experience</a>
+                </li>
+                <li>
+                    <a href="projects.html">Projects</a>
+                </li>
+                <li>
+                    <a href="hackathons.html">Hackathons</a>
+                </li>
+                <li>
+                    <a href="current-resume.html">Resume</a>
+                </li>
+                <li id="theme-control" hidden>
+                    <button type="button" id="theme-toggle">Switch to light theme</button>
+                </li>
+            </ul>
+        </nav>        
+    </header>
+
+    <main>
+        <h1>Here is the list of my top 3 fast food places!</h1>
+        <section>
+            <ol>
+                <li>
+                    <h2>Jack in The Box</h2>
+                    <img src="sources/jackinthebox.jpeg" width="200" height="300"
+                        alt="Jack in the Box mascot Jack waving in a suit and striped tie in front of a Jack in the Box restaurant">
+                    <p> 
+                        Jack in The Box is easily my favorite fast food place of all time. They have an 
+                        <em>amazing</em> breakfast menu (breakfast lasts all day by the way) as well as 
+                        having desserts and dinners that are just as good. However most importantly, they 
+                        have the Jack's Late Night Munchie Meal, which comes with a burger, drink, and 2 sides 
+                        of your choice. I would recommend the munchie meal with 2 tacos and curly fries, all with
+                        the ultimate cheeseburger combo. 
+                    </p>
+                </li>
+
+                <li>
+                    <h2>Mcdonalds</h2>
+                    <p>
+                        Second place goes to a classic that can never go wrong, which is Mcdonalds. Mcdonalds is 
+                        probably the safest fast food place considering how good and well rounded its food is, that
+                        is, very good breakfast and lunch/dinner. One thing that definitely carries Mcdonalds in my
+                        opinion is their McChickens and nuggets, which McChickens are definitely my go to whenever I 
+                        eat here.
+                    </p>
+                </li>
+
+
+                <li>
+                    <h2>Canes</h2>
+                    <p>
+                        Finally, my third favorite fast food place of all time would have to go to Canes (and yes its better
+                        than Dave's Hot Chicken). Canes has very limited options as most of its menu consists of bread and 
+                        chicken fingers, however both (<em>especially</em> the bread) are amazingly good and it is even better
+                        if you add in the canes sauce. 
+                    </p>
+                </li>
+            </ol>
+        </section>
+    </main>
+    
+    {% include "footer.njk" %}
+
+</body>
+</html>
