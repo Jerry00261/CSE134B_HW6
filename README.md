@@ -37,13 +37,14 @@ My site is for recruiters. From `index.html`, a visitor opens `projects.html`,
 then `triton-lost-and-found.html` to read about the project and see its GitHub
 language and activity. The component is placed below the project description
 so recruiters can first understand the project and then evaluate its technical
-details and recent development activity. The visitor can toggle compact view or open the
-GitHub source link. Shared layout is in `src/_includes/nav.njk` and
-`src/_includes/footer.njk`; project data is in `src/_data/projects.json`; the
+details and recent development activity. The visitor can open the GitHub source
+link or click **Load repository information** to fetch the details. Once the
+details are loaded, they can toggle compact view. Shared layout is in
+`src/_includes/nav.njk` and `src/_includes/footer.njk`; project data is in
+`src/_data/projects.json`; the
 detail template is `src/project-detail.njk`; the component is
 `src/js/github-project-info.js`. Eleventy generates static detail pages at
-build time. In the browser, the component fetches repository data and fills the
-details list.
+build time; the browser fills in the repository details only on request.
 
 ### 2. Testing and Failure Recovery
 On https://134b-hw6.netlify.app/triton-lost-and-found.html, success showed Java, the push date,

@@ -54,6 +54,7 @@ class GithubProjectInfo extends HTMLElement {
                     .toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
 
                 details.hidden = false;
+                compactButton.hidden = false;
                 status.textContent = 'Repository information loaded.';
                 loadButton.textContent = 'Load repository information';
             }
@@ -67,7 +68,6 @@ class GithubProjectInfo extends HTMLElement {
         }
 
         loadButton.addEventListener('click', loadRepository);
-        loadRepository();
     }
 }
 
@@ -90,7 +90,6 @@ catch (error) {
     console.warn('Unable to retrieve saved preferences.');
 }
 
-compactButton.hidden = false;
 compactButton.setAttribute('aria-pressed', component.hasAttribute('compact'));
 
 compactButton.addEventListener('click', () => {
