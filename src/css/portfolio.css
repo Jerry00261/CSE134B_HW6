@@ -398,6 +398,40 @@ about-me-facts .fadeIn {
     }
 }
 
+github-project-info {
+    display: block;
+    background-color: var(--background);
+    color: var(--text);
+    padding: 1em;
+    border: 1px solid var(--border);
+    border-radius: var(--border-radius);
+}
+
+github-project-info strong {
+    color: var(--h-color);
+}
+
+github-project-info a {
+    color: var(--main);
+}
+
+github-project-info a:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--h-color);
+}
+
+github-project-info button {
+    margin: 0.5em 0.5em 0 0;
+}
+
+github-project-info button[aria-pressed="true"] {
+    background-color: var(--button-hover);
+}
+
+github-project-info [hidden] {
+    display: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
     @view-transition {
         navigation: auto;
