@@ -36,7 +36,7 @@ repository root, and one build produces the complete site in `_site/`.
     └── sources/          images and resume PDF (copied as-is)
 ```
 
-Pages: Home, Experience, Projects, Hackathons, Resume,
+Pages: Home, Experience, Projects, Resume,
 Hobbies, Top 3 Artists, and Top 3 Fast Food.
 
 ## Build and preview from a fresh checkout

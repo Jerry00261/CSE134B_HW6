@@ -22,7 +22,7 @@ permalink: projects.html
 
         {% for project in projects %}
         <section>
-            <h2>{{ project.title }}</h2>
+            <h2><a href="{{ project.slug }}.html">{{ project.title }}</a></h2>
             <p>{{ project.tech }}</p>
             <p>{{ project.dates }}</p>
             <p>{{ project.summary }}</p>

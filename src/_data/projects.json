@@ -14,5 +14,13 @@
         "dates": "November 2025 - January 2026",
         "summary": "A campus delivery app where UCSD students order from their on-campus market and deliverers fulfill orders through a Discord bot.",
         "description": "UCSDelivery is a campus delivery app for UCSD students where they can order things from their local on campus market. A discord bot then posts each order to. deliverer's channel. When a deliverer accepts an order, the bot opens a private channel with the order details. The deliverer uploads a photo as proof of delivery, and the order is then marked complete. The frontend is built with React, and then the backend was built with Node.js/Express server with a MariaDB database which stores useres, items, and orders. The web app is also containerize with docker compose."
+    },
+    {
+        "title": "EARFQUAKE",
+        "slug": "earfquake",
+        "tech": "React, Google Maps API, FastAPI, Python, MongoDB, XGBoost",
+        "dates": "April 2026",
+        "summary": "A full stack web app for exploring California earthquakes and estimating seismic risk anywhere in the state.",
+        "description": "Built at the DataHacks 2026 hackathon, EARFQUAKE is a full stack web app for viewing California earthquakes and estimating seismic risk. You can browse up to 20,000 past earthquakes on an interactive Google Maps view and filter them by year, magnitude, site class and location. There's also a risk heatmap that lets you click any point in the state to get a risk tier, an estimated peak ground acceleration, and local soil stiffness. The frontend is built with React and the Google Maps JavaScript API, and the backend is a Python FastAPI server backed by MongoDB, with an XGBoost model that predicts each location's risk tier."
     }
 ]
