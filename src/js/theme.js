@@ -30,8 +30,8 @@ if (getSavedTheme() === 'light') {
 root.setAttribute('data-theme', currentTheme);
 
 document.addEventListener('DOMContentLoaded', function () {
-    const themeControl = document.querySelector('#theme-control');
-    const themeButton = document.querySelector('#theme-toggle');
+    const themeButton = document.querySelector('nav button');
+    const themeControl = themeButton.parentElement;
 
     function updateButtonText() {
         

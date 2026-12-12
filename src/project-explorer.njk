@@ -20,44 +20,45 @@ permalink: project-explorer.html
 
     <main>
         <h1>Project Explorer</h1>
+        <p>Explore my projects based on your technical interests.</p>
 
-        <section id="filter-view">
-            <p>Explore my projects based on your technical interests.</p>
+        <noscript>
+            <p>The Project Explorer requires JavaScript. You can still <a href="projects.html">view all of my projects</a>.</p>
+        </noscript>
 
-            <form id="explorer-form">
-                <label for="technology">Select a technology</label>
-                <select id="technology" name="technology">
-                    <option value="all">All projects</option>
-                    <option value="java">Java</option>
-                    <option value="typescript">TypeScript</option>
-                    <option value="python">Python</option>
-                    <option value="docker">Docker</option>
-                    <option value="react">React</option>
-                    <option value="postgresql">PostgreSQL</option>
-                </select>
+        <section hidden>
+            <h2>Filter by Technology</h2>
+            <form>
+                <label>
+                    Select a technology
+                    <select name="technology">
+                        <option value="all">All projects</option>
+                        <option value="java">Java</option>
+                        <option value="typescript">TypeScript</option>
+                        <option value="python">Python</option>
+                        <option value="docker">Docker</option>
+                        <option value="react">React</option>
+                        <option value="postgresql">PostgreSQL</option>
+                    </select>
+                </label>
                 <button type="submit">Find projects</button>
             </form>
         </section>
 
-        <section id="results-view" hidden>
+        <section hidden>
             <h2>Matching Projects</h2>
-            <div id="project-results">
-                {% for project in projects %}
-                    <article data-tech="{{ project.tech }}">
-                        <h3>
-                            <a href="{{ project.slug }}.html">
-                                {{ project.title }}
-                            </a>
-                        </h3>
-                        <p>{{ project.tech }}</p>
-                        <p>{{ project.summary }}</p>
-                    </article>
-                {% endfor %}
-            </div>
-            <button type="button" id="back-button">Back to filters</button>
+            <p></p>
+            {% for project in projects %}
+            <article data-tech="{{ project.tech }}">
+                <h3><a href="{{ project.slug }}.html">{{ project.title }}</a></h3>
+                <p>{{ project.tech }}</p>
+                <p>{{ project.summary }}</p>
+            </article>
+            {% endfor %}
+            <button type="button">Back to filters</button>
         </section>
 
-        <p id="explorer-status" role="status"></p>
+        <p role="status"></p>
     </main>
 
     {% include "footer.njk" %}

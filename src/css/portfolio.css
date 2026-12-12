@@ -159,7 +159,7 @@ section + section {
     border-top: 4px solid var(--border);
 }
 
-.career-title {
+hgroup p {
     text-align: center;
     font-style: italic;
     font-size: x-large;
@@ -214,7 +214,7 @@ dialog::backdrop {
     background-color: rgb(0 0 0 / 0.75);
 }
 
-body.modal-open {
+body:has(dialog:modal) {
     overflow: hidden;
 }
 
@@ -316,39 +316,39 @@ footer form button {
     margin-top: 0;
 }
 
-#message-info {
+footer output {
     display: block;
     margin: 0.5em 0 1em 0.7em;
 }
 
-#message-info[hidden] {
+footer output[hidden] {
     display: none;
 }
 
-#message-info.near-limit {
+footer output[data-limit="near"] {
     color: var(--h-color);
     font-weight: bold;
 }
 
-#message-info.at-limit {
+footer output[data-limit="at"] {
     color: var(--error);
     font-weight: bold;
 }
 
-#error-title {
+footer h3 {
     font-size: 1.25rem;
     margin: 1em 0 0.25em 0.7em;
 }
 
-#error-area ul {
+footer section ul {
     margin: 0 0 1em 0.7em;
 }
 
-#error-area li {
+footer section li {
     color: var(--error);
 }
 
-#theme-toggle {
+nav button {
     margin-top: 0;
     font-size: 1rem;
     line-height: 1.25;
@@ -366,8 +366,20 @@ github-project-info {
     border-radius: var(--border-radius);
 }
 
-github-project-info strong {
+github-project-info dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.5em 1em;
+    margin: 0;
+}
+
+github-project-info dt {
+    font-weight: bold;
     color: var(--h-color);
+}
+
+github-project-info dd {
+    margin: 0;
 }
 
 github-project-info a {
@@ -379,11 +391,11 @@ github-project-info a:focus {
     box-shadow: 0 0 0 3px var(--h-color);
 }
 
-github-project-info button, .gpi-compact {
+github-project-info button, github-project-info + button {
     margin: 0.5em 0.5em 0 0;
 }
 
-.gpi-compact[aria-pressed="true"] {
+github-project-info + button[aria-pressed="true"] {
     background-color: var(--button-hover);
 }
 

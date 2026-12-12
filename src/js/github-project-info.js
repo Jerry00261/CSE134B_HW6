@@ -11,16 +11,16 @@ class GithubProjectInfo extends HTMLElement {
     }
 
     connectedCallback() {
-        const loadButton = this.querySelector('.gpi-load');
-        const status = this.querySelector('.gpi-status');
-        const details = this.querySelector('.gpi-details');
+        const loadButton = this.querySelector('button');
+        const status = this.querySelector('[role="status"]');
+        const details = this.querySelector('dl');
         const language = this.querySelector('[data-field="language"]');
         const pushed = this.querySelector('[data-field="pushed"]');
         const branch = this.querySelector('[data-field="branch"]');
         const created = this.querySelector('[data-field="created"]');
         const repo = this.getAttribute('repo');
 
-        this.querySelector('.gpi-controls').hidden = false;
+        loadButton.hidden = false;
         status.hidden = false;
 
         async function loadRepository() {
@@ -73,7 +73,7 @@ class GithubProjectInfo extends HTMLElement {
 
 customElements.define('github-project-info', GithubProjectInfo);
 
-const compactButton = document.querySelector('.gpi-compact');
+const compactButton = document.querySelector('github-project-info + button');
 const component = document.querySelector('github-project-info');
 
 try {

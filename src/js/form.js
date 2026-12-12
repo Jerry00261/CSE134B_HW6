@@ -1,17 +1,17 @@
-const form = document.querySelector('#contact-form');
+const form = document.querySelector('footer form');
 
 if (form) {
     const firstName = form.querySelector('#firstName');
     const lastName = form.querySelector('#lastName');
     const email = form.querySelector('#email');
     const message = form.querySelector('#message');
-    const errorTitle = form.querySelector('#error-title');
+    const errorTitle = form.querySelector('h3');
     const firstNameError = form.querySelector('#firstName-error');
     const lastNameError = form.querySelector('#lastName-error');
     const emailError = form.querySelector('#email-error');
     const messageError = form.querySelector('#message-error');
     const infoArea = form.querySelector('#message-info');
-    const formErrorsField = form.querySelector('#form-errors');
+    const formErrorsField = form.querySelector('input[name="form-errors"]');
     const form_errors = [];
     const warningThreshold = 50;
 
@@ -71,17 +71,17 @@ if (form) {
 
         if (remaining === 0) {
             infoArea.textContent = 'You have reached the ' + message.maxLength + ' characters limit.';
-            infoArea.className = 'at-limit';
+            infoArea.dataset.limit = 'at';
         }
 
         else if (remaining <= warningThreshold) {
             infoArea.textContent = 'Warning: only ' + remaining + ' characters remaining.';
-            infoArea.className = 'near-limit';
+            infoArea.dataset.limit = 'near';
         }
 
         else {
             infoArea.textContent = remaining + ' characters remaining for your message.';
-            infoArea.className = '';
+            infoArea.dataset.limit = '';
         }
     }
 

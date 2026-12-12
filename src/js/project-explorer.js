@@ -1,27 +1,58 @@
-const explorerForm = document.querySelector('#explorer-form');
-const technology = document.querySelector('#technology');
-const filterView = document.querySelector('#filter-view');
-const resultsView = document.querySelector('#results-view');
-const projectResults = document.querySelector('#project-results');
-const backButton = document.querySelector('#back-button');
-const status = document.querySelector('#explorer-status');
+const explorerForm = document.querySelector('main form');
+const technology = explorerForm.querySelector('select');
+const filterView = document.querySelector('main > section:first-of-type');
+const resultsView = document.querySelector('main > section:last-of-type');
+const resultsMessage = resultsView.querySelector('p');
+const backButton = resultsView.querySelector('button');
+const status = document.querySelector('main > p[role="status"]');
 
 function showResults(selected) {
-    const cards = projectResults.querySelectorAll('article');
+    const cards = resultsView.querySelectorAll('article');
+    let count = 0;
 
     for(const card of cards) {
         const techList = card.dataset.tech.toLowerCase().split(',').map((tech) => tech.trim());
 
         if(selected === 'all' || techList.includes(selected)) {
             card.hidden = false;
+            count++;
         }
         else {
             card.hidden = true;
         }
     }
 
+    if(count === 0) {
+        resultsMessage.textContent = 'No projects match your selection.';
+    }
+    else if(count === 1) {
+        resultsMessage.textContent = '1 project found.';
+    }
+    else {
+        resultsMessage.textContent = `${count} projects found.`;
+    }
+
     filterView.hidden = true;
     resultsView.hidden = false;
+}
+
+function showFilters() {
+    resultsView.hidden = true;
+    filterView.hidden = false;
+}
+
+function showViewFromURL() {
+    const params = new URLSearchParams(location.search);
+    const selected = params.get('technology');
+    status.textContent = '';
+
+    if(selected) {
+        technology.value = selected;
+        showResults(selected);
+    }
+    else {
+        showFilters();
+    }
 }
 
 explorerForm.addEventListener('submit', async (event) => {
@@ -48,10 +79,23 @@ explorerForm.addEventListener('submit', async (event) => {
         }
 
         const data = await response.json();
-        status.textContent = `Searching for ${data.inputs.technology} projects.`;
+        const params = new URLSearchParams({ technology: data.inputs.technology });
+        history.pushState(null, '', `?${params}`);
+
+        status.textContent = '';
         showResults(data.inputs.technology);
     }
     catch (error) {
         status.textContent = 'Unable to load projects. Please try again.';
     }
 });
+
+backButton.addEventListener('click', () => {
+    history.pushState(null, '', location.pathname);
+    status.textContent = '';
+    showFilters();
+});
+
+window.addEventListener('popstate', showViewFromURL);
+
+showViewFromURL();
