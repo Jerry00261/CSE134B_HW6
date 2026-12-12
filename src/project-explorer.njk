@@ -41,7 +41,19 @@ permalink: project-explorer.html
 
         <section id="results-view" hidden>
             <h2>Matching Projects</h2>
-            <div id="project-results"></div>
+            <div id="project-results">
+                {% for project in projects %}
+                    <article data-tech="{{ project.tech }}">
+                        <h3>
+                            <a href="{{ project.slug }}.html">
+                                {{ project.title }}
+                            </a>
+                        </h3>
+                        <p>{{ project.tech }}</p>
+                        <p>{{ project.summary }}</p>
+                    </article>
+                {% endfor %}
+            </div>
             <button type="button" id="back-button">Back to filters</button>
         </section>
 

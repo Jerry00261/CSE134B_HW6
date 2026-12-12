@@ -11,7 +11,7 @@
     {
         "title": "UCSDelivery",
         "slug": "ucsdelivery",
-        "tech": "TypeScript, Express, MariaDB, Docker",
+        "tech": "TypeScript, React, Express, MariaDB, Docker",
         "dates": "November 2025 - January 2026",
         "summary": "A campus delivery app where UCSD students order from their on-campus market and deliverers fulfill orders through a Discord bot.",
         "description": "UCSDelivery is a campus delivery app for UCSD students where they can order things from their local on campus market. A discord bot then posts each order to. deliverer's channel. When a deliverer accepts an order, the bot opens a private channel with the order details. The deliverer uploads a photo as proof of delivery, and the order is then marked complete. The frontend is built with React, and then the backend was built with Node.js/Express server with a MariaDB database which stores useres, items, and orders. The web app is also containerize with docker compose."
