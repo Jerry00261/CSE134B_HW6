@@ -1,0 +1,37 @@
+---
+pagination:
+    data: projects
+    size: 1
+    alias: project
+permalink: "{{ project.slug }}.html"
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ project.title }} - Jerry Barillas Portfolio</title>
+    <link rel="stylesheet" href="css/portfolio.css">
+    <script src="js/theme.js"></script>
+    <script src="js/form.js" defer></script>
+</head>
+
+<body>
+    <header>
+        {% include "nav.njk" %}
+    </header>
+
+    <main>
+        <h1>{{ project.title }}</h1>
+
+        <section>
+            <p>{{ project.tech }}</p>
+            <p>{{ project.dates }}</p>
+            <p>{{ project.description }}</p>
+            <p><a href="projects.html">Back to all projects</a></p>
+        </section>
+    </main>
+
+    {% include "footer.njk" %}
+</body>
+</html>
