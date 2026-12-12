@@ -51,6 +51,9 @@ function showViewFromURL() {
         showResults(selected);
     }
     else {
+        if(history.state) {
+            technology.value = history.state.technology;
+        }
         showFilters();
     }
 }
@@ -80,7 +83,7 @@ explorerForm.addEventListener('submit', async (event) => {
 
         const data = await response.json();
         const params = new URLSearchParams({ technology: data.inputs.technology });
-        history.pushState(null, '', `?${params}`);
+        history.pushState({ technology: data.inputs.technology }, '', `?${params}`);
 
         status.textContent = '';
         showResults(data.inputs.technology);
@@ -91,7 +94,7 @@ explorerForm.addEventListener('submit', async (event) => {
 });
 
 backButton.addEventListener('click', () => {
-    history.pushState(null, '', location.pathname);
+    history.pushState({ technology: technology.value }, '', location.pathname);
     status.textContent = '';
     showFilters();
 });
