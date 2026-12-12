@@ -1,0 +1,53 @@
+---
+permalink: project-explorer.html
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Explorer - Jerry Barillas Portfolio</title>
+    <link rel="stylesheet" href="css/portfolio.css">
+    <script src="js/theme.js"></script>
+    <script src="js/form.js" defer></script>
+    <script src="js/project-explorer.js" defer></script>
+</head>
+
+<body>
+    <header>
+        {% include "nav.njk" %}
+    </header>
+
+    <main>
+        <h1>Project Explorer</h1>
+
+        <section id="filter-view">
+            <p>Explore my projects based on your technical interests.</p>
+
+            <form id="explorer-form">
+                <label for="technology">Select a technology</label>
+                <select id="technology" name="technology">
+                    <option value="all">All projects</option>
+                    <option value="java">Java</option>
+                    <option value="typescript">TypeScript</option>
+                    <option value="python">Python</option>
+                    <option value="docker">Docker</option>
+                    <option value="react">React</option>
+                    <option value="postgresql">PostgreSQL</option>
+                </select>
+                <button type="submit">Find projects</button>
+            </form>
+        </section>
+
+        <section id="results-view" hidden>
+            <h2>Matching Projects</h2>
+            <div id="project-results"></div>
+            <button type="button" id="back-button">Back to filters</button>
+        </section>
+
+        <p id="explorer-status" role="status"></p>
+    </main>
+
+    {% include "footer.njk" %}
+</body>
+</html>
