@@ -34,11 +34,23 @@ class GithubProjectInfo extends HTMLElement {
                 }
 
                 const data = await response.json();
+                if(!data || (typeof data.language !== 'string' && data.language !== null)
+                    || typeof data.default_branch !== 'string' || data.default_branch.trim() === ''
+                    || typeof data.pushed_at !== 'string' || typeof data.created_at !== 'string') {
+                    throw new Error('Invalid repository data.');
+                }
+
+                const pushDate = new Date(data.pushed_at);
+                const createdDate = new Date(data.created_at);
+                if(isNaN(pushDate.getTime()) || isNaN(createdDate.getTime())) {
+                    throw new Error('Invalid repository dates.');
+                }
+
                 language.textContent = data.language || 'Not specified';
-                pushed.textContent = new Date(data.pushed_at)
+                pushed.textContent = pushDate
                     .toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
                 branch.textContent = data.default_branch;
-                created.textContent = new Date(data.created_at)
+                created.textContent = createdDate
                     .toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
 
                 details.hidden = false;
@@ -78,6 +90,7 @@ catch (error) {
     console.warn('Unable to retrieve saved preferences.');
 }
 
+compactButton.hidden = false;
 compactButton.setAttribute('aria-pressed', component.hasAttribute('compact'));
 
 compactButton.addEventListener('click', () => {

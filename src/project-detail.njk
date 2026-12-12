@@ -48,9 +48,9 @@ permalink: "{{ project.slug }}.html"
                 <p><a href="https://github.com/{{ project.repository }}">View source code on GitHub</a></p>
                 <div class="gpi-controls" hidden>
                     <button type="button" class="gpi-load">Load repository information</button>
-                    <button type="button" class="gpi-compact" aria-pressed="false">Toggle compact view</button>
                 </div>
             </github-project-info>
+            <button type="button" class="gpi-compact" aria-pressed="false" hidden>Toggle compact view</button>
         </section>
         {% endif %}
     </main>
