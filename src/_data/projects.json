@@ -2,6 +2,7 @@
     {
         "title": "Triton Lost and Found",
         "slug": "triton-lost-and-found",
+        "repository": "Jerry00261/Triton_Lost_and_Found",
         "tech": "Java, Spring Boot, Flyway, PostgreSQL, Docker",
         "dates": "July 2026 - Present",
         "summary": "A web application that helps UC San Diego students report lost and found items and submit claims to recover their belongings.",
@@ -18,6 +19,7 @@
     {
         "title": "EARFQUAKE",
         "slug": "earfquake",
+        "repository": "Jerry00261/EARFQUAKE",
         "tech": "React, Google Maps API, FastAPI, Python, MongoDB, XGBoost",
         "dates": "April 2026",
         "summary": "A full stack web app for exploring California earthquakes and estimating seismic risk anywhere in the state.",
